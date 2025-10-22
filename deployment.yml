@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: prom-example
-          image: prom-example:latest
+          image: ssuareza/prom-example:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 2112
