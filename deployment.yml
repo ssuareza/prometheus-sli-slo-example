@@ -2,15 +2,15 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: prom
+  name: prom-example
   namespace: default
   labels:
-    app: prom
+    app: prom-example
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: prom
+      app: prom-example
   template:
     metadata:
       annotations:
@@ -20,8 +20,8 @@ spec:
         app: prom
     spec:
       containers:
-        - name: prom
-          image: prom:latest
+        - name: prom-example
+          image: prom-example:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 2112
@@ -30,9 +30,9 @@ apiVersion: v1
 kind: Service
 metadata:
   labels:
-    app: prom
+    app: prom-example
     release: prometheus
-  name: prom
+  name: prom-example
   namespace: default
 spec:
   ports:
@@ -41,12 +41,12 @@ spec:
       protocol: TCP
       targetPort: 2112
   selector:
-    app: prom
+    app: prom-example
 ---
 apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:
-  name: prom
+  name: prom-example
   namespace: default
   labels:
     release: prometheus
@@ -58,5 +58,5 @@ spec:
       scrapeTimeout: 5s
   selector:
     matchLabels:
-      app: prom
+      app: prom-example
       release: prometheus
