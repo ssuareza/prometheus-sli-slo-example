@@ -69,7 +69,7 @@
       "pluginVersion": "12.1.0",
       "targets": [
         {
-          "expr": "sum(rate(http_requests_total{service=\"prom\",status=~\"2..\"}[5m])) / sum(rate(http_requests_total{service=\"prom\"}[5m]))",
+          "expr": "sum(rate(http_requests_total{service=\"prom-example\",status=~\"2..\"}[5m])) / sum(rate(http_requests_total{service=\"prom-example\"}[5m]))",
           "legendFormat": "Availability",
           "refId": "A"
         }
@@ -132,7 +132,7 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "(\n  sum(rate(http_requests_total{service=\"prom\",status=~\"5..\"}[5m])) \n  / \n  sum(rate(http_requests_total{service=\"prom\"}[5m]))\n) or vector(0)\n",
+          "expr": "(\n  sum(rate(http_requests_total{service=\"prom-example\",status=~\"5..\"}[5m])) \n  / \n  sum(rate(http_requests_total{service=\"prom-example\"}[5m]))\n) or vector(0)\n",
           "legendFormat": "Error Rate",
           "range": true,
           "refId": "A"
@@ -225,7 +225,7 @@
       "pluginVersion": "12.1.0",
       "targets": [
         {
-          "expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket{service=\"prom\"}[5m])) by (le))",
+          "expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket{service=\"prom-example\"}[5m])) by (le))",
           "legendFormat": "p95 latency",
           "refId": "A"
         }
@@ -292,7 +292,7 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "1 - (\n  (\n    sum(rate(http_requests_total{service=\"prom\",status=~\"5..\"}[5m])) \n    /\n    sum(rate(http_requests_total{service=\"prom\"}[5m])) \n  ) or vector(0)\n  / 0.001\n)",
+          "expr": "1 - (\n  (\n    sum(rate(http_requests_total{service=\"prom-example\",status=~\"5..\"}[5m])) \n    /\n    sum(rate(http_requests_total{service=\"prom-example\"}[5m])) \n  ) or vector(0)\n  / 0.001\n)",
           "legendFormat": "Error Budget Remaining",
           "range": true,
           "refId": "A"

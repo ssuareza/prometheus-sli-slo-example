@@ -29,4 +29,4 @@ WORKDIR /app
 COPY --from=artifacts /app/prom-example ./bin/prom-example
 
 ENTRYPOINT ["tini", "-g", "--"]
-CMD ["/bin/prom-example"]
+CMD ["/app/bin/prom-example"]
